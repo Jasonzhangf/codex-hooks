@@ -121,6 +121,7 @@ export function installFromSource({
     supervisor_wrapper: paths.supervisorWrapper,
     codexapp_wrapper: paths.codexappWrapper,
     recover_wrapper: paths.recoverWrapper,
+    hooks_runtime: "legacy_supervisor",
     supervisor_enabled: daemonConfig.supervisor.enabled,
     initialized_at: new Date().toISOString(),
   };

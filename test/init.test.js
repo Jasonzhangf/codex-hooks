@@ -20,6 +20,7 @@ test("init installs local source, skills, wrappers, and one managed Stop hook id
     assert.throws(() => installFromSource({ sourceRoot: process.cwd(), codexHome, binDir, agentHome: join(codexHome, "agent"), endpoint: "https://127.0.0.1:9876" }), /daemon endpoint must be an http origin/);
     const first = installFromSource({ sourceRoot: process.cwd(), codexHome, binDir, agentHome: join(codexHome, "agent"), endpoint: "http://127.0.0.1:9876" });
     assert.equal(first.stop_hook_enabled, true);
+    assert.equal(first.hooks_runtime, "legacy_supervisor", "rccs Stop hook requires its HTTP supervisor when RouteCodex manages startup");
     assert.equal(first.source_root, process.cwd());
     assert.equal(fs.existsSync(join(first.source_directory, "hook-entry.js")), true);
     assert.equal(fs.existsSync(join(first.skills_directory, "rccs", "SKILL.md")), true);
